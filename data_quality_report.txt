@@ -1,0 +1,53 @@
+SWYNEX TASK 1 - DATA CLEANING & PREPARATION
+Dataset: Titanic passenger dataset
+Source: https://raw.githubusercontent.com/mwaskom/seaborn-data/master/titanic.csv
+
+BEFORE CLEANING
+Rows: 891
+Columns: 15
+Exact duplicate rows: 107
+Missing values by column:
+  survived: 0
+  pclass: 0
+  sex: 0
+  age: 177
+  sibsp: 0
+  parch: 0
+  fare: 0
+  embarked: 2
+  class: 0
+  who: 0
+  adult_male: 0
+  deck: 688
+  embark_town: 2
+  alive: 0
+  alone: 0
+
+CLEANING ACTIONS
+Exact duplicate rows removed: 107
+Text values: trimmed whitespace and standardized casing.
+Numeric columns: converted using pandas.to_numeric(errors='coerce').
+Missing age and fare: filled with column median.
+Missing embarked and embark_town: filled with most frequent value.
+Deck column: removed because it contains a high proportion of missing values.
+Selected text columns: converted to category dtype.
+
+AFTER CLEANING
+Rows: 784
+Columns: 14
+Remaining exact duplicate rows: 4
+Missing values by column:
+  survived: 0
+  pclass: 0
+  sex: 0
+  age: 0
+  sibsp: 0
+  parch: 0
+  fare: 0
+  embarked: 0
+  class: 0
+  who: 0
+  adult_male: 0
+  embark_town: 0
+  alive: 0
+  alone: 0
